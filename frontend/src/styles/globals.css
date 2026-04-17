@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background layers */
+    --bg-root: #08080d;
+    --bg-surface: #0f0f18;
+    --bg-elevated: #161622;
+    --bg-hover: rgba(255, 255, 255, 0.04);
+
+    /* Borders */
+    --border-dim: rgba(255, 255, 255, 0.06);
+    --border-med: rgba(255, 255, 255, 0.10);
+    --border-bright: rgba(255, 255, 255, 0.18);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: rgba(255, 255, 255, 0.30);
+
+    /* Accent */
+    --accent: #a78bfa;
+    --accent-glow: rgba(167, 139, 250, 0.15);
+    --accent-dim: rgba(167, 139, 250, 0.08);
+
+    /* Semantic */
+    --success: #10b981;
+    --warning: #fbbf24;
+    --danger: #ef4444;
+  }
+
+  body {
+    @apply bg-bg-root text-text-primary font-sans antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-[-0.01em];
+  }
+}

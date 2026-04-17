@@ -26,6 +26,10 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-4 text-sm font-medium">
             {isAuthenticated ? (
               <>
+                <div className="flex items-center gap-1.5 text-accent bg-accent-dim px-2.5 py-1 rounded-full text-xs font-semibold mr-2" title="Current Streak">
+                  <span>🔥</span>
+                  <span>{user?.stats?.currentStreak || 0}</span>
+                </div>
                 <Link to={`/profile/${user?.username}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                   <div className="w-6 h-6 rounded-full" style={{ backgroundColor: user?.avatarColor }} />
                   <span className="text-text-primary">{user?.username}</span>

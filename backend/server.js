@@ -21,6 +21,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/game', require('./routes/game'));
 app.use('/api/duel', require('./routes/duel'));
 app.use('/api/user', require('./routes/user'));
+app.use('/api/leaderboard', require('./routes/leaderboard'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {

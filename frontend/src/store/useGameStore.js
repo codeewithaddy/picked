@@ -30,6 +30,31 @@ export const useGameStore = create((set) => ({
   
   nextRound: () => set((state) => {
     if (state.currentRoundIndex >= state.rounds.length - 1) {
+      // Game over, calculate total score and submit
+      const totalScore = state.rounds.reduce((sum, r) => sum + (r.score || 0), 0);
+      const token = localStorage.getItem('token');
+      
+      if (token && state.variant !== 'duel') {
+        const payload = {
+          mode: state.mode,
+          variant: state.variant,
+          rounds: state.rounds,
+          totalScore,
+        };
+        if (state.variant === 'daily') {
+          payload.dailyDate = new Date().toISOString().split('T')[0];
+        }
+        
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/api/game/submit`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        }).catch(err => console.error('Failed to submit score:', err));
+      }
+      
       return { phase: 'results' };
     }
     return {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function ModeCard({ mode, icon: Icon, name, bestScore, hasDaily, locked }) {
+export default function ModeCard({ mode, icon: Icon, name, bestScore, hasDaily, locked, to }) {
   if (locked) {
     return (
       <div className="flex flex-col items-center justify-center p-6 bg-bg-surface border border-border-dim rounded-cards opacity-50 cursor-not-allowed">
@@ -13,7 +13,7 @@ export default function ModeCard({ mode, icon: Icon, name, bestScore, hasDaily, 
 
   return (
     <Link 
-      to={`/play/${mode}`}
+      to={to || `/play/${mode}`}
       className="group relative flex flex-col items-center justify-center p-6 bg-bg-surface border border-border-med rounded-cards transition-all duration-200 hover:border-border-bright hover:scale-[1.015] hover:bg-bg-hover"
     >
       {hasDaily && (
